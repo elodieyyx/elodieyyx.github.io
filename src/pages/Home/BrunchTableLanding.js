@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 const SOCIAL_DATA = [
   { label: 'GitHub',   href: 'https://github.com/rollingchair63',      kind: 'external', icon: '🛠' },
@@ -7,6 +8,41 @@ const SOCIAL_DATA = [
 ];
 
 const RESUME_PDF = process.env.PUBLIC_URL + '/assets/resume.pdf';
+
+const ITEMS = [
+  {
+    key: 'about', section: 'About Me', title: "Hello, I'm Elodie!",
+    body: 'A computer science student from SMU who loves crafting meaningful digital experiences. I blend creativity with code to build things people enjoy using. ps. I REALLY REALLY LOVE DUMPLINGS 🥟.',
+    tags: [], imageSrc: '/img/food/dumplings.webp', imageAlt: 'Dumplings', scrollTo: null,
+  },
+  {
+    key: 'skills', section: 'Skills', title: 'What I bring to the table!',
+    body: 'A mix of technical skills and soft skills, with a dash of creativity and a sprinkle of teamwork. I value clear communication and a growth mindset in all my projects :D',
+    tags: [],
+    skillGroups: [
+      { label: 'Programming Languages',  items: ['C', 'Java', 'JavaScript', 'SQL', 'CSS'] },
+      { label: 'Libraries & Frameworks', items: ['React', 'Spring Boot', 'Node.js', 'Tailwind CSS'] },
+      { label: 'Tools & Platforms',      items: ['GitHub', 'Figma', 'Expo'] },
+    ],
+    imageSrc: '/img/food/takoyaki.webp', imageAlt: 'Takoyaki', scrollTo: null,
+  },
+  {
+    key: 'links', section: 'Resume', title: "Here's my recipe!",
+    body: 'All my experience, served on one page — download or view it fresh.',
+    tags: [], imageSrc: '/img/food/tiramisu.webp', imageAlt: 'Tiramisu', scrollTo: null,
+  },
+  {
+    key: 'projects', section: 'Projects', title: "Things I've cooked!",
+    body: 'Projects built from hackathons or from a random lightbulb moment 💡 — a taste of what I can do!',
+    tags: [],
+    imageSrc: '/img/food/matcha.webp', imageAlt: 'Strawberry Matcha', scrollTo: 'projects',
+  },
+  {
+    key: 'socials', section: 'Socials', title: 'Send your compliments to the chef!',
+    body: 'The chef accepts compliments, collabs, and critique. Drop by, say hi, leave a five-star review.',
+    tags: [], imageSrc: '/img/food/croissant.webp', imageAlt: 'Croissant', scrollTo: null,
+  },
+];
 
 // Auto-spin speed in degrees per second
 const AUTO_SPIN_SPEED = 6;
@@ -29,50 +65,16 @@ export default function BrunchTableLanding() {
   const tableRef     = useRef(null);
   const scrollLockY  = useRef(0);
   const pointerStart = useRef({ x: 0, y: 0 });
-  const [tableAngle, setTableAngle] = useState(0);
 
   // ── UI state ────────────────────────────────────────────────────────
   const [activeKey,   setActiveKey]   = useState(null);
-  const [cursorPos,   setCursorPos]   = useState({ x: 0, y: 0 });
-  const [ringPos,     setRingPos]     = useState({ x: 0, y: 0 });
+  const cursorRef   = useRef(null);
+  const ringRef     = useRef(null);
+  const ringPosRef  = useRef({ x: 0, y: 0 });
   const [cursorHover, setCursorHover] = useState(false);
 
-  const items = useMemo(() => [
-    {
-      key: 'about', section: 'About Me', title: "Hello, I'm Elodie!",
-      body: 'A computer science student from SMU who loves crafting meaningful digital experiences. I blend creativity with code to build things people enjoy using. ps. I REALLY REALLY LOVE DUMPLINGS 🥟.',
-      tags: [], imageSrc: '/img/food/dumplings.webp', imageAlt: 'Dumplings', scrollTo: null,
-    },
-    {
-      key: 'skills', section: 'Skills', title: 'What I bring to the table!',
-      body: 'A mix of technical skills and soft skills, with a dash of creativity and a sprinkle of teamwork. I value clear communication and a growth mindset in all my projects :D',
-      tags: [],
-      skillGroups: [
-        { label: 'Programming Languages',  items: ['C', 'Java', 'JavaScript', 'SQL', 'CSS'] },
-        { label: 'Libraries & Frameworks', items: ['React', 'Spring Boot', 'Node.js', 'Tailwind CSS'] },
-        { label: 'Tools & Platforms',      items: ['GitHub', 'Figma', 'Expo'] },
-      ],
-      imageSrc: '/img/food/takoyaki.webp', imageAlt: 'Takoyaki', scrollTo: null,
-    },
-    {
-      key: 'links', section: 'Resume', title: "Here's my recipe!",
-      body: 'All my experience, served on one page — download or view it fresh.',
-      tags: [], imageSrc: '/img/food/tiramisu.webp', imageAlt: 'Tiramisu', scrollTo: null,
-    },
-    {
-      key: 'projects', section: 'Projects', title: "Things I've cooked!",
-      body: 'Projects built from hackathons or from a random lightbulb moment 💡 — a taste of what I can do!',
-      tags: [],
-      imageSrc: '/img/food/matcha.webp', imageAlt: 'Strawberry Matcha', scrollTo: 'projects',
-    },
-    {
-      key: 'socials', section: 'Socials', title: 'Send your compliments to the chef!',
-      body: 'The chef accepts compliments, collabs, and critique. Drop by, say hi, leave a five-star review.',
-      tags: [], imageSrc: '/img/food/croissant.webp', imageAlt: 'Croissant', scrollTo: null,
-    },
-  ], []);
 
-  const activeItem = items.find(i => i.key === activeKey) ?? null;
+  const activeItem = ITEMS.find(i => i.key === activeKey) ?? null;
 
   // ── Animation loop ──────────────────────────────────────────────────
   useEffect(() => {
@@ -88,7 +90,7 @@ export default function BrunchTableLanding() {
         angleRef.current += velRef.current + autoContrib;
       }
 
-      setTableAngle(angleRef.current % 360);
+      tableRef.current?.style.setProperty('--table-angle', `${angleRef.current % 360}deg`);
       rafRef.current = requestAnimationFrame(tick);
     }
 
@@ -147,11 +149,17 @@ export default function BrunchTableLanding() {
   // ── Cursor tracking ─────────────────────────────────────────────────
   useEffect(() => {
     const onMove = e => {
-      setCursorPos({ x: e.clientX, y: e.clientY });
-      setRingPos(prev => ({
-        x: prev.x + (e.clientX - prev.x) * 0.12,
-        y: prev.y + (e.clientY - prev.y) * 0.12,
-      }));
+      const ring = ringPosRef.current;
+      ring.x += (e.clientX - ring.x) * 0.12;
+      ring.y += (e.clientY - ring.y) * 0.12;
+      if (cursorRef.current) {
+        cursorRef.current.style.left = `${e.clientX}px`;
+        cursorRef.current.style.top  = `${e.clientY}px`;
+      }
+      if (ringRef.current) {
+        ringRef.current.style.left = `${ring.x}px`;
+        ringRef.current.style.top  = `${ring.y}px`;
+      }
     };
     window.addEventListener('mousemove', onMove, { passive: true });
     return () => window.removeEventListener('mousemove', onMove);
@@ -223,9 +231,15 @@ export default function BrunchTableLanding() {
       ref={rootRef}
       aria-label="Brunch table landing"
     >
-      <div className="brunchCursor"     aria-hidden="true" style={{ left: cursorPos.x, top: cursorPos.y }} />
-      <div className="brunchCursorRing" aria-hidden="true"
-        style={{ left: ringPos.x, top: ringPos.y, '--ringScale': cursorHover ? 1.6 : 1 }} />
+      {/* Portalled to <body> so it sits above every section, not just this one */}
+      {createPortal(
+        <>
+          <div className="brunchCursor"     aria-hidden="true" ref={cursorRef} style={{ left: 0, top: 0 }} />
+          <div className="brunchCursorRing" aria-hidden="true" ref={ringRef}
+            style={{ left: 0, top: 0, '--ringScale': cursorHover ? 1.6 : 1 }} />
+        </>,
+        document.body
+      )}
 
       <header className="brunchHeader">
         <div className="brunchHeaderLeft">
@@ -243,7 +257,7 @@ export default function BrunchTableLanding() {
         <div
           ref={tableRef}
           className={`brunchTableSpinner${activeKey ? ' isBlurred' : ''}`}
-          style={{ transform: `rotate(${tableAngle}deg)` }}
+          style={{ transform: 'rotate(var(--table-angle, 0deg))' }}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -253,13 +267,13 @@ export default function BrunchTableLanding() {
         >
           <div className="brunchTable">
             <div className="brunchCenterText" aria-hidden="true"
-              style={{ transform: `translate(-50%, -50%) rotate(${-tableAngle}deg)` }}>
+              style={{ transform: 'translate(-50%, -50%) rotate(calc(var(--table-angle, 0deg) * -1))' }}>
               <h1>Today&apos;s Menu</h1>
               <p>A little something about me</p>
             </div>
 
             <div className="brunchDishes" aria-label="Menu items">
-              {items.map(item => (
+              {ITEMS.map(item => (
                 <button
                   key={item.key}
                   type="button"
@@ -283,7 +297,7 @@ export default function BrunchTableLanding() {
                 >
                   <span
                     className="brunchDishContent"
-                    style={{ transform: `rotate(${-tableAngle}deg)` }}
+                    style={{ transform: 'rotate(calc(var(--table-angle, 0deg) * -1))' }}
                   >
                     <span className="brunchDishArt" aria-hidden="true">
                       {item.imageSrc

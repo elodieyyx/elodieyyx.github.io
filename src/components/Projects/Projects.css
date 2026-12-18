@@ -23,6 +23,24 @@
   position: relative;
   padding: 48px 80px 72px;
   overflow: hidden;
+  container-type: inline-size;
+}
+
+/* 9-slice frame: the ornate corners (300px of the 736px-wide source image)
+   keep their proportions and only the plain edge lines stretch, so the menu
+   can grow to any number of projects without distorting. */
+.projectsMenuFrame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-style: solid;
+  border-width: 0;
+  border-image-source: var(--menu-frame-img);
+  border-image-slice: 300 fill;
+  border-image-width: calc(300 / 736 * 100cqw);
+  border-image-repeat: stretch;
 }
 
 /* ── HEADER ─────────────────────────────────────────────────────────── */

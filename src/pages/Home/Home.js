@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import Projects from '../../components/Projects/Projects';
+import Experience from '../../components/Experience/Experience';
 import { useLocation } from 'react-router-dom'
 import BrunchTableLanding from './BrunchTableLanding';
 
@@ -25,6 +26,7 @@ export default function Home() {
     return (
         <main className="homeSurface">
             <BrunchTableLanding />
+            <Experience />
             <Projects />
         </main>
     );

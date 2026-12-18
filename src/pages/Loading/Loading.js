@@ -1,14 +1,14 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
+
+const RECEIPT_LINES = [
+    { label: "order", value: "#2026" },
+    { label: "item",  value: "menu" },
+    { label: "prep",  value: "plating" },
+    { label: "drink", value: "matcha" },
+    { label: "status", value: "ready" },
+];
 
 export default function Loading({ onFinish }) {
-    const receiptLines = useMemo(() => [
-        { label: "order", value: "#2026" },
-        { label: "item", value: "portfolio menu" },
-        { label: "prep", value: "plating projects" },
-        { label: "drink", value: "pouring matcha" },
-        { label: "status", value: "ready to serve" },
-    ], []);
-
     const [activeLine, setActiveLine] = useState(-1);
     const [typedCount, setTypedCount] = useState(0);
     const [isComplete, setIsComplete] = useState(false);
@@ -17,8 +17,8 @@ export default function Loading({ onFinish }) {
     useEffect(() => {
         let cancelled = false;
         const timers = [];
-        const TYPE_SPEED = 82;
-        const LINE_PAUSE = 420;
+        const TYPE_SPEED = 68;
+        const LINE_PAUSE = 280;
 
         const schedule = (fn, delay) => {
             const timer = setTimeout(() => {
@@ -28,17 +28,17 @@ export default function Loading({ onFinish }) {
         };
 
         const typeLine = (lineIndex, charIndex = 0) => {
-            if (lineIndex >= receiptLines.length) {
+            if (lineIndex >= RECEIPT_LINES.length) {
                 setIsComplete(true);
-                schedule(() => setExit(true), 980);
-                schedule(onFinish, 1900);
+                schedule(() => setExit(true), 700);
+                schedule(onFinish, 1500);
                 return;
             }
 
             setActiveLine(lineIndex);
             setTypedCount(charIndex);
 
-            if (charIndex < receiptLines[lineIndex].value.length) {
+            if (charIndex < RECEIPT_LINES[lineIndex].value.length) {
                 schedule(() => typeLine(lineIndex, charIndex + 1), TYPE_SPEED);
                 return;
             }
@@ -52,11 +52,11 @@ export default function Loading({ onFinish }) {
             cancelled = true;
             timers.forEach(clearTimeout);
         };
-    }, [onFinish, receiptLines]);
+    }, [onFinish]);
 
     const visibleLines = activeLine < 0
         ? []
-        : receiptLines.slice(0, Math.min(activeLine + 1, receiptLines.length));
+        : RECEIPT_LINES.slice(0, Math.min(activeLine + 1, RECEIPT_LINES.length));
 
     return (
         <div className={`loading-screen ${exit ? "exit" : ""}`}>
@@ -64,7 +64,7 @@ export default function Loading({ onFinish }) {
                 <div className="receiptSlot" aria-hidden="true" />
                 <div className="receiptPaper">
                     <div className="receiptHeader">
-                        <span className="receiptKicker">Elodie's Brunch Bar</span>
+                        <span className="receiptKicker">Brunch Bar · Table 01</span>
                         <strong>Today's Menu</strong>
                     </div>
 

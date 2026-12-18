@@ -1,7 +1,8 @@
-@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap/dist/css/bootstrap-reboot.min.css';
 @import '../App.css';
 @import '../index.css';
 @import '../pages/Home/BrunchTableLanding.css';
+@import '../components/Experience/Experience.css';
 @import '../components/Projects/Projects.css';
 @import '../components/Projects/ImageCarousel.css';
 @import '../pages/Loading/Loading.css';

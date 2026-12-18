@@ -1,20 +1,3 @@
-/* Custom Fonts */
-@font-face {
-  font-family: 'Centra';
-  src: url('./assets/fonts/Centra No.2 Font Family/CentraNo2-Bold.ttf') format('truetype');
-  font-weight: 700;
-}
-@font-face {
-  font-family: 'Centra';
-  src: url('./assets/fonts/Centra No.2 Font Family/CentraNo2-Medium.ttf') format('truetype');
-  font-weight: 500;
-}
-@font-face {
-  font-family: 'Centra';
-  src: url('./assets/fonts/Centra No.2 Font Family/CentraNo2-Book.ttf') format('truetype');
-  font-weight: 400;
-}
-
 /* Reset & Base Layout */
 * {
   margin: 0;
@@ -30,12 +13,9 @@ body {
   overflow-x: hidden;
   background-color: #FBFAF0;
   color: #949366;
-  font-family: 'Centra', sans-serif;
-  padding-top: 4rem;  /* offset for fixed navbar */
 }
 
 body.home-brunch {
-  padding-top: 0;
   background-color: var(--brunch-bg, #f5f0e8);
   color: #1a1a1a;
 }
@@ -44,114 +24,4 @@ body.home-brunch {
 h1, h2, h3, h4, h5, h6 {
   color: #949366;
   line-height: normal;
-}
-
-/* Utility text */
-p.success { color: #F2FEDC; }
-p.danger  { color: #FDFD96; }
-
-/* Inline Links for LinkedIn and Github */
-.text-link {
-  text-decoration: underline;
-  font-weight: 500;
-  transition: color 0.2s ease;
-  color: #6a8a7b;
-}
-
-.text-link:hover {
-  color: #6a8a7b; /* or your portfolio accent color */
-}
-
-/* Text Rotate Cursor */
-.txt-rotate > .wrap { border-right: 0.08em solid #666; }
-
-/* Title styling */
-.section-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #949366;
-  display: block;
-  position: static;    /* undo any absolute positioning */
-  margin-bottom: 1rem; /* give breathing room under the title */
-  font-family: 'Centra', sans-serif;
-}
-
-.section-text {
-  font-size: 1.25rem;
-  line-height: 1.6;
-  color: #949386;
-  font-family: 'Centra', sans-serif;
-  font-weight: 400;
-}
-
-/* Responsive text sizing */
-@media (min-width: 1920px) {
-  .section-text {
-    font-size: 1.375rem;
-  }
-}
-
-@media (min-width: 769px) and (max-width: 1199px) {
-  .section-text {
-    font-size: 1.125rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .section-text {
-    font-size: 1rem;
-  }
-}
-
-/* Paragraph / bio text */
-.section-description {
-  font-size: 1.125rem;
-  line-height: 1.6;
-  color: #949386;
-  margin-top: 1.5rem;
-}
-
-/* App Helpers */
-.App { text-align: center; }
-.App-logo { height: 40vmin; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo { animation: App-logo-spin infinite 20s linear; }
-}
-.App-header {
-  background-color: #FBFAF0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: #949366;
-}
-.App-link { color: #949366; }
-@keyframes App-logo-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-/* ——— Responsive Mobile Nav (Centered in Viewport) ——— */
-/* ——— Mobile Nav: Centered within Banner Only ——— */
-@media (max-width: 991.98px) {
-  .navbar-nav {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    width: 100%;
-  }
-
-  .navbar-link,
-  .resume-btn {
-    display: inline-block;
-    width: fit-content;
-  }
-
-  .resume-btn {
-    margin-left: 0;
-    text-align: center;
-  }
 }
